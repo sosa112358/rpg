@@ -94,12 +94,14 @@
     if (profile.world) nativeSet.call(localStorage, WORLD_KEY, JSON.stringify(profile.world));
     else nativeRemove.call(localStorage, WORLD_KEY);
     showLoading('冒険データを読み込んでいます…');
-    setTimeout(() => appendGameScript('game.js?v=field-repair-9', () => {
-      appendGameScript('field.js?v=field-repair-9', () => {
-        gate.hidden = true;
-        try {
-          if (screen.orientation?.type.startsWith('portrait')) screen.orientation.lock('landscape').catch(() => {});
-        } catch {}
+    setTimeout(() => appendGameScript('game.js?v=field-repair-10', () => {
+      appendGameScript('field.js?v=field-repair-10', () => {
+        appendGameScript('relic-ui.js?v=field-repair-10', () => {
+          gate.hidden = true;
+          try {
+            if (screen.orientation?.type.startsWith('portrait')) screen.orientation.lock('landscape').catch(() => {});
+          } catch {}
+        });
       });
     }), 450);
   }
@@ -168,7 +170,7 @@
 
   document.querySelector('#switchAccount').addEventListener('click', () => {
     document.querySelector('#optionsDialog')?.close();
-    location.href = `${location.pathname}?profiles=1&v=field-repair-9`;
+    location.href = `${location.pathname}?profiles=1&v=field-repair-10`;
   });
 
   if (new URLSearchParams(location.search).has('profiles')) showPicker();
