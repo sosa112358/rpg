@@ -1,6 +1,16 @@
 (() => {
   let objective;
   let characterArt = null;
+  const setText=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value};
+  setText('#topGacha','召喚');setText('#topCharacters','キャラ');setText('#topOptions','設定');
+  const soundButton=document.querySelector('#soundBtn');if(soundButton){soundButton.textContent='♪';soundButton.setAttribute('aria-label','音の設定')}
+  setText('#battleTitle','遺跡の入口');setText('#turnLabel','味方のターン');setText('#battle .battle-bg','灰に沈んだ遺跡');setText('#battleToast','魔物が現れた！');
+  setText('#resultRarity','★★★');setText('#resultName','仲間');setText('#resultClose','仲間にする');
+  setText('#optionsDialog .options-head h2','オプション');setText('#optionsClose','閉じる');
+  document.querySelectorAll('[data-option-tab]').forEach(b=>{b.textContent=({settings:'設定',achievements:'実績',save:'セーブ情報'})[b.dataset.optionTab]||b.textContent});
+  const settingsLabel=document.querySelector('#optionsSettings label');if(settingsLabel){const input=settingsLabel.querySelector('input');settingsLabel.textContent='サウンド';if(input)settingsLabel.prepend(input)}
+  const resetButton=document.querySelector('#resetGame');if(resetButton)resetButton.textContent='ゲームデータを初期化';
+  const resetNote=document.querySelector('.reset-note');if(resetNote)resetNote.textContent='物語・仲間・アイテム・マップの進行を最初からやり直します。';
   const home = document.querySelector('#home');
   const hero = home.querySelector('.hero');
   hero.className = 'field-heading';
@@ -28,7 +38,7 @@
   dashboard.append(field);
   const panel = document.createElement('aside');
   panel.className = 'quick-panel';
-  panel.innerHTML = '<div class="quick-tabs"><button data-quick="story" class="active">\u7269\u8a9e</button><button data-quick="battle">\u6226\u95d8</button><button data-quick="gacha">\u53ec\u559a</button><button data-quick="growth">\u80b2\u6210</button><button data-quick="bag">\u30d0\u30c3\u30b0</button><button data-quick="team">\u7de8\u6210</button></div><div class="quick-content"><section class="quick-pane" id="quick-story"></section><section class="quick-pane" id="quick-battle"></section><section class="quick-pane" id="quick-gacha"></section><section class="quick-pane growth-pane" id="quick-growth"></section><section class="quick-pane" id="quick-bag"></section><section class="quick-pane" id="quick-team"></section></div>';
+  panel.innerHTML = '<div class="quick-tabs"><button data-quick="story" class="active">\u7269\u8a9e</button><button data-quick="battle">\u6226\u95d8</button><button data-quick="gacha">\u53ec\u559a</button><button data-quick="growth">\u80b2\u6210</button><button data-quick="equipment">\u88c5\u5099</button><button data-quick="bag">\u30d0\u30c3\u30b0</button><button data-quick="team">\u7de8\u6210</button></div><div class="quick-content"><section class="quick-pane" id="quick-story"></section><section class="quick-pane" id="quick-battle"></section><section class="quick-pane" id="quick-gacha"></section><section class="quick-pane growth-pane" id="quick-growth"></section><section class="quick-pane" id="quick-bag"></section><section class="quick-pane" id="quick-team"></section></div>';
   dashboard.append(panel);
   const storySection = document.querySelector('#story');
   const gachaSection = document.querySelector('#gacha');
@@ -249,7 +259,7 @@
     if(chosen==='story')syncStoryPortrait();
     if (chosen === 'battle' && !battle.started) startBattle();
   }
-  window.rpgOpenQuick=id=>{if(id==='growth'){selectQuick('growth',false);renderGrowthPanel();renderEquipment();equipmentScreen.classList.add('visible')}else{selectQuick(id);if(id==='bag')renderBag();if(id==='team')renderTeamView()}};
+  window.rpgOpenQuick=id=>{if(id==='growth'||id==='equipment'){selectQuick('growth',false);renderGrowthPanel();renderEquipment();equipmentScreen.classList.add('visible')}else{selectQuick(id);if(id==='bag')renderBag();if(id==='team')renderTeamView()}};
   document.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => window.rpgOpenQuick(b.dataset.quick)));
   // Existing navigation and story transitions now switch the in-screen panel only.
   setScreen = id => selectQuick(id);
