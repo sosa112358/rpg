@@ -378,3 +378,25 @@ html,body,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}button,a,
 .relic-card small,.relic-detail small{font-size:12px;line-height:1.55}
 .relic-set-summary p{font-size:13px;line-height:1.7}
 @media(max-width:720px){.encounter-overlay.battle-open .party-side{right:2%;bottom:5%;grid-template-columns:repeat(2,minmax(92px,1fr));width:min(62%,320px);gap:5px}.encounter-overlay.battle-open .party-side .party-hero-sprite,.encounter-overlay.battle-open .party-side .party-companion-sprite{width:56px;height:62px}.encounter-overlay.battle-open .party-side .combatant{padding:4px 3px}.encounter-overlay.battle-open .party-side .unit-vitals{padding:4px}.encounter-overlay.battle-open .party-side .vital-row{font-size:10px}.encounter-overlay.battle-open .party-side .hp-track,.encounter-overlay.battle-open .party-side .mp-track{height:9px}.equipment-screen{gap:10px;padding:12px}.equipment-mode-buttons button{min-height:46px;padding:8px 10px;font-size:13px}.equipment-screen .gear-card b{font-size:12px}.equipment-screen .gear-card small,.equipment-screen .gear-card i{font-size:10px}.equipment-screen .gear-detail{padding:12px}.relic-list{max-height:38dvh}.relic-set-summary p{font-size:12px}}
+
+/* Touch players can start the movement stick anywhere on the left half. */
+.mobile-stick-zone{display:none}
+@media(pointer:coarse){.mobile-stick-zone{display:block;position:absolute;inset:0 50% 0 0;z-index:6;touch-action:none;pointer-events:auto}.mobile-joystick{z-index:8!important;pointer-events:none}}
+/* Compact battle HUD: persistent party HP/MP cards at upper right and escape at top. */
+@media(pointer:coarse) and (orientation:landscape) and (max-width:950px){
+ .encounter-overlay.battle-open .party-side{top:48px!important;right:7px!important;bottom:auto!important;left:auto!important;width:min(42vw,370px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;z-index:20!important}
+ .encounter-overlay.battle-open .party-side .combatant{display:grid!important;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2px 5px;padding:3px!important}
+ .encounter-overlay.battle-open .party-side .party-hero-sprite,.encounter-overlay.battle-open .party-side .party-companion-sprite{display:block!important;grid-column:1;grid-row:1/3;width:36px!important;height:42px!important}
+ .encounter-overlay.battle-open .party-side .combatant strong{grid-column:2;font-size:9px!important;line-height:1.1;white-space:nowrap}
+ .encounter-overlay.battle-open .party-side .unit-vitals{grid-column:2;padding:1px 3px!important}
+ .encounter-overlay.battle-open .party-side .vital-row{font-size:8px!important;line-height:1.15!important}
+ .encounter-overlay.battle-open .party-side .hp-track,.encounter-overlay.battle-open .party-side .mp-track{height:5px!important;margin:1px 0 2px!important}
+ .encounter-overlay.battle-open .battle-escape{display:block!important;position:fixed!important;z-index:1501!important;top:7px!important;right:7px!important;width:auto!important;min-width:72px;margin:0!important;padding:8px 12px!important;font-size:12px!important}
+ .encounter-overlay.battle-open .enemy-side{top:48px!important;left:7px!important;max-width:43vw}
+ .encounter-overlay.battle-open .battle-bottom{left:7px!important;bottom:7px!important;width:min(310px,47vw)!important}
+ .encounter-overlay.battle-open .battle-controls{padding:6px!important}
+ .encounter-overlay.battle-open .action-buttons{gap:3px!important}
+ .encounter-overlay.battle-open .action{min-height:34px!important;padding:4px!important;font-size:10px!important}
+ .encounter-overlay.battle-open #battleAction{min-height:38px!important;padding:6px!important;font-size:11px!important}
+}
+@media(pointer:coarse) and (orientation:portrait){.encounter-overlay.battle-open .party-side{top:42px!important;right:6px!important;bottom:auto!important;left:auto!important;width:min(48vw,210px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;z-index:20!important}.encounter-overlay.battle-open .party-side .combatant{padding:3px!important}.encounter-overlay.battle-open .party-side .party-hero-sprite,.encounter-overlay.battle-open .party-side .party-companion-sprite{width:32px!important;height:38px!important}.encounter-overlay.battle-open .party-side .vital-row{font-size:8px!important}.encounter-overlay.battle-open .battle-escape{display:block!important;position:fixed!important;z-index:1501!important;top:6px!important;right:6px!important;width:auto!important;margin:0!important;padding:7px 10px!important}.encounter-overlay.battle-open .battle-bottom{left:5px!important;bottom:5px!important;width:min(300px,52vw)!important}}

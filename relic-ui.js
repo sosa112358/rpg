@@ -114,7 +114,7 @@
     summary.className = 'relic-set-summary';
     summary.innerHTML = '<h3>\u30bb\u30c3\u30c8\u52b9\u679c</h3>' + Object.entries(sets).map(([id, set]) =>
       '<p class="' + ((setCounts[id] || 0) >= 2 ? 'active' : '') + '"><b>' + set.name + ' (' +
-      (setCounts[id] || 0) + '/3)</b><br>2\u500b: ' + set.twoLabel + '<br>3\u500b: ' + set.threeLabel + '</p>'
+      (setCounts[id] || 0) + '/5)</b><br>2\u500b: ' + set.twoLabel + '<br>4\u500b: ' + set.fourLabel + '</p>'
     ).join('');
     panel.append(summary);
   }
