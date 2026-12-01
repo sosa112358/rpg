@@ -11,7 +11,7 @@
   const header = screen.querySelector('.equipment-header');
   const modes = document.createElement('nav');
   modes.className = 'equipment-mode-buttons';
-  modes.innerHTML = '<button type="button" data-mode="gear">\u88c5\u5099</button><button type="button" data-mode="team">\u7de8\u6210</button><button type="button" data-mode="relic">\u8056\u907a\u7269</button>';
+  modes.innerHTML = '<button type="button" data-mode="gear">\u88c5\u5099</button><button type="button" data-mode="team">\u7de8\u6210</button><button type="button" data-mode="relic">\u8a18\u61b6\u523b\u5370</button>';
   header.insertBefore(modes, screen.querySelector('.equipment-close'));
 
   const panel = document.createElement('section');
@@ -20,7 +20,7 @@
   screen.append(panel);
 
   let owner = 'hero';
-  let slot = 'flower';
+  let slot = 'core';
   let selectedId = '';
   const owners = () => {
     const s = window.rpgSave;
@@ -77,7 +77,7 @@
     const inventory = document.createElement('div');
     inventory.className = 'relic-list';
     if (!items.length) {
-      inventory.innerHTML = '<p class="bag-empty">\u3053\u306e\u90e8\u4f4d\u306e\u8056\u907a\u7269\u306f\u307e\u3060\u3042\u308a\u307e\u305b\u3093\u3002\u8056\u907a\u7269\u79d8\u5883\u3067\u96c6\u3081\u3088\u3046\u3002</p>';
+      inventory.innerHTML = '<p class="bag-empty">\u3053\u306e\u90e8\u4f4d\u306e\u8a18\u61b6\u523b\u5370\u306f\u307e\u3060\u3042\u308a\u307e\u305b\u3093\u3002\u523b\u5370\u306e\u8a66\u7df4\u3067\u96c6\u3081\u3088\u3046\u3002</p>';
     }
     for (const item of items) {
       const b = button('', { relicId: item.id }, item.id === selectedId);
@@ -102,10 +102,10 @@
       const stat = document.createElement('p');
       stat.textContent = ((window.rpgRelicStatNames || {})[selected.main] || selected.main) + ' +' + selected.stats[selected.main];
       detail.append(heading, name, stat);
-      if (selected.id !== equippedId) detail.append(button('\u3053\u306e\u8056\u907a\u7269\u3092\u88c5\u5099', { equipRelic: selected.id }));
+      if (selected.id !== equippedId) detail.append(button('\u3053\u306e\u8a18\u61b6\u523b\u5370\u3092\u88c5\u5099', { equipRelic: selected.id }));
       else detail.append(button('\u88c5\u5099\u3092\u5916\u3059', { removeRelic: selected.slot }));
     } else {
-      detail.textContent = '\u8056\u907a\u7269\u3092\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002';
+      detail.textContent = '\u8a18\u61b6\u523b\u5370\u3092\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002';
     }
     layout.append(detail);
     panel.append(layout);
@@ -114,7 +114,7 @@
     summary.className = 'relic-set-summary';
     summary.innerHTML = '<h3>\u30bb\u30c3\u30c8\u52b9\u679c</h3>' + Object.entries(sets).map(([id, set]) =>
       '<p class="' + ((setCounts[id] || 0) >= 2 ? 'active' : '') + '"><b>' + set.name + ' (' +
-      (setCounts[id] || 0) + '/4)</b><br>2\u500b: ' + set.twoLabel + '<br>4\u500b: ' + set.fourLabel + '</p>'
+      (setCounts[id] || 0) + '/3)</b><br>2\u500b: ' + set.twoLabel + '<br>3\u500b: ' + set.threeLabel + '</p>'
     ).join('');
     panel.append(summary);
   }

@@ -353,3 +353,28 @@ html,body,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}button,a,
 
 .relic-loot-icon{display:grid;place-items:center;width:92px;height:92px;border:2px solid #c7ad69;background:radial-gradient(circle,#625335,#1b211d 70%);color:#ffe5a2;font-size:48px;text-shadow:0 0 18px #f1ca63}
 .bag-relics{margin-top:14px;padding:8px;border:1px solid #5b563f;background:#171d19}.bag-relics h3{color:#ead69d}
+
+/* Keep the combat status readable at a glance, including four-person parties. */
+.encounter-overlay.battle-open .party-side{right:2%;bottom:6%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:7px;width:min(72%,760px);max-width:none}
+.encounter-overlay.battle-open .party-side .combatant{min-width:0;width:auto;padding:6px;background:#e9e5d8f5;border:2px solid #98865e}
+.encounter-overlay.battle-open .party-side .party-hero-sprite,.encounter-overlay.battle-open .party-side .party-companion-sprite{width:74px;height:86px}
+.encounter-overlay.battle-open .party-side .combatant strong{font-size:clamp(10px,1vw,14px);line-height:1.35;overflow-wrap:anywhere}
+.encounter-overlay.battle-open .party-side .unit-vitals{padding:5px 6px;background:#111a19;color:#fff}
+.encounter-overlay.battle-open .party-side .vital-row{font-size:clamp(10px,1vw,13px);line-height:1.45;white-space:nowrap}
+.encounter-overlay.battle-open .party-side .hp-track,.encounter-overlay.battle-open .party-side .mp-track{height:10px;margin:3px 0 5px}
+.encounter-overlay.battle-open #enemySide .unit-vitals{min-width:88px;padding:5px 7px;border:2px solid #c5aa6c;background:#101715f5}
+.encounter-overlay.battle-open #enemySide .vital-row{font-size:12px;line-height:1.5;white-space:nowrap}
+.equipment-screen{gap:14px;padding:clamp(14px,2.4vw,28px);font-size:15px}
+.equipment-header{flex-wrap:wrap;gap:10px 16px}
+.equipment-mode-buttons button{min-height:44px;padding:8px 15px;font-size:14px}
+.equipment-screen .equipment-characters button,.equipment-screen .equipment-categories button{min-height:46px;font-size:14px}
+.equipment-screen .gear-card b{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.equipment-screen .gear-card small,.equipment-screen .gear-card i{font-size:11px;line-height:1.45}
+.equipment-screen .gear-detail{gap:12px;padding:16px;line-height:1.65}
+.equipment-screen .gear-description,.equipment-screen .equipped-slots span,.equipment-screen .gear-set-info p{font-size:13px;line-height:1.7}
+.equipment-screen .relic-panel,.equipment-screen .team-view{font-size:14px;line-height:1.65}
+.relic-owner-row button,.relic-slot-row button,.relic-detail button{min-height:46px;font-size:14px}
+.relic-card{min-height:82px;padding:12px;font-size:14px;line-height:1.55}
+.relic-card small,.relic-detail small{font-size:12px;line-height:1.55}
+.relic-set-summary p{font-size:13px;line-height:1.7}
+@media(max-width:720px){.encounter-overlay.battle-open .party-side{right:2%;bottom:5%;grid-template-columns:repeat(2,minmax(92px,1fr));width:min(62%,320px);gap:5px}.encounter-overlay.battle-open .party-side .party-hero-sprite,.encounter-overlay.battle-open .party-side .party-companion-sprite{width:56px;height:62px}.encounter-overlay.battle-open .party-side .combatant{padding:4px 3px}.encounter-overlay.battle-open .party-side .unit-vitals{padding:4px}.encounter-overlay.battle-open .party-side .vital-row{font-size:10px}.encounter-overlay.battle-open .party-side .hp-track,.encounter-overlay.battle-open .party-side .mp-track{height:9px}.equipment-screen{gap:10px;padding:12px}.equipment-mode-buttons button{min-height:46px;padding:8px 10px;font-size:13px}.equipment-screen .gear-card b{font-size:12px}.equipment-screen .gear-card small,.equipment-screen .gear-card i{font-size:10px}.equipment-screen .gear-detail{padding:12px}.relic-list{max-height:38dvh}.relic-set-summary p{font-size:12px}}
