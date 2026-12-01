@@ -400,3 +400,24 @@ html,body,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}button,a,
  .encounter-overlay.battle-open #battleAction{min-height:38px!important;padding:6px!important;font-size:11px!important}
 }
 @media(pointer:coarse) and (orientation:portrait){.encounter-overlay.battle-open .party-side{top:42px!important;right:6px!important;bottom:auto!important;left:auto!important;width:min(48vw,210px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;z-index:20!important}.encounter-overlay.battle-open .party-side .combatant{padding:3px!important}.encounter-overlay.battle-open .party-side .party-hero-sprite,.encounter-overlay.battle-open .party-side .party-companion-sprite{width:32px!important;height:38px!important}.encounter-overlay.battle-open .party-side .vital-row{font-size:8px!important}.encounter-overlay.battle-open .battle-escape{display:block!important;position:fixed!important;z-index:1501!important;top:6px!important;right:6px!important;width:auto!important;margin:0!important;padding:7px 10px!important}.encounter-overlay.battle-open .battle-bottom{left:5px!important;bottom:5px!important;width:min(300px,52vw)!important}}
+
+/* Village economy panels: readable and thumb friendly on narrow screens. */
+.village-service{width:min(560px,calc(100vw - 28px));max-height:min(82dvh,760px);padding:0;border:1px solid #c8ae72;border-radius:16px;background:linear-gradient(145deg,#f3ecd9,#ded0ae);color:#25241f;box-shadow:0 18px 70px #000b;overflow:hidden}
+.village-service::backdrop{background:#080b0acc;backdrop-filter:blur(3px)}
+.village-service>header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:#1b2923;color:#f2e8ce;border-bottom:2px solid #bda46d}
+.village-service>header small{color:#c9ab70;font:700 10px monospace;letter-spacing:.16em}
+.village-service>header h2{margin:3px 0 0;font-size:clamp(19px,4vw,25px)}
+.village-service>header button{width:42px;height:42px;border:1px solid #bda46d;border-radius:10px;background:#26362e;color:#fff2d5;font-size:24px}
+.village-service .service-wallet,.village-service .service-feedback{margin:0;padding:10px 16px;background:#e7ddc6;color:#51432d;font-size:13px;line-height:1.6}
+.village-service .service-feedback{min-height:38px;color:#315442}
+.village-service .service-options{max-height:min(56dvh,520px);padding:8px 14px;overflow:auto;overscroll-behavior:contain}
+.village-service .service-options h3{margin:10px 4px 6px;color:#685531;font-size:13px}
+.village-service .service-options>p{margin:8px 4px 12px;font-size:13px;line-height:1.65}
+.village-service .service-options>button{display:flex;width:100%;min-height:54px;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;padding:8px 12px;border:1px solid #b6a57e;border-radius:10px;background:#fffaf0;color:#29271f;text-align:left;font-size:15px;line-height:1.3}
+.village-service .service-options>button small{display:block;margin-top:3px;color:#706a5d;font-size:11px;line-height:1.4}
+.village-service .service-options>button b{color:#7b6233;font-size:22px}
+.village-service .service-options>button:disabled{opacity:.48}
+.village-coin-chip{color:#ffe5a2!important}
+.village-coin-chip b{color:#fff0bd!important}
+.world-frame canvas{image-rendering:pixelated}
+@media(max-width:720px){.village-service{width:calc(100vw - 12px);max-height:88dvh;border-radius:13px}.village-service>header{padding:10px 12px}.village-service>header button{width:46px;height:46px}.village-service .service-wallet,.village-service .service-feedback{padding:8px 11px;font-size:12px}.village-service .service-options{max-height:61dvh;padding:5px 9px}.village-service .service-options>button{min-height:52px;padding:8px 10px;font-size:14px}.village-service .service-options>button small{font-size:11px}.resources .village-coin-chip{display:none!important}}
