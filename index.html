@@ -7,12 +7,16 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#17191b">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" href="manifest.webmanifest?v=field-repair-9">
   <title>星詠みの旅路 | Ashen Village</title>
-  <link rel="stylesheet" href="style.css?v=field-repair-8">
-  <link rel="stylesheet" href="field.css?v=field-repair-8">
+  <link rel="stylesheet" href="style.css?v=field-repair-9">
+  <link rel="stylesheet" href="field.css?v=field-repair-9">
 </head>
 <body>
+  <div class="boot-flow" id="bootFlow">
+    <section class="boot-panel" id="bootLoading"><div class="boot-mark">✦</div><p class="boot-kicker">CHRONICLE OF STARS</p><h1>星詠みの旅路</h1><p id="bootMessage">世界を読み込んでいます…</p><div class="boot-progress"><i></i></div></section>
+    <section class="profile-panel" id="profileSelect" hidden><p class="boot-kicker">LOCAL SAVE / TRANSFER</p><h1>旅人を選択</h1><p>この端末のセーブを選ぶか、別の端末からセーブデータを移行できます。</p><div class="profile-list" id="profileList"></div><div class="profile-actions"><input id="profileName" maxlength="16" placeholder="新しい旅人の名前"><button id="createProfile" type="button">新しいセーブ</button><button id="importProfile" type="button">セーブを読み込む</button><input id="profileFile" type="file" accept="application/json,.json" hidden></div><small>端末間の移行は、元の端末で書き出したセーブファイルをこの画面で読み込みます。</small><p class="profile-error" id="profileError" role="status"></p></section>
+  </div>
   <div class="shell">
     <header class="topbar">
       <a class="brand" href="#home"><span class="brand-mark">✦</span><span>星詠みの旅路<small>CHRONICLE OF STARS</small></span></a>
@@ -48,10 +52,8 @@
     </main>
     <nav class="dock"><button data-screen="home" class="nav-item active" type="button">⌂ ホーム</button><button data-screen="story" class="nav-item" type="button">物語</button><button data-screen="gacha" class="nav-item" type="button">召喚</button><button data-screen="battle" class="nav-item" type="button">戦闘</button></nav>
   </div>
-  <dialog id="optionsDialog" class="options-dialog"><div class="options-head"><div><small>FIELD MENU</small><h2>オプション</h2></div><button id="optionsClose" class="icon-btn" type="button" aria-label="閉じる">×</button></div><div class="options-tabs"><button class="active" data-option-tab="settings" type="button">設定</button><button data-option-tab="achievements" type="button">実績</button><button data-option-tab="save" type="button">セーブ情報</button></div><section class="options-content" id="optionsSettings"><label><input id="settingSound" type="checkbox" checked> サウンド</label><p>移動: WASD / 矢印キー / スマホは画面スティック</p><p>進行状況、名前、仲間、装備はこのブラウザーに自動保存されます。</p><hr><button id="resetGame" class="danger-button" type="button">ゲームデータを初期化</button><small class="reset-note">物語・仲間・アイテム・マップを最初からやり直します。</small></section><section class="options-content" id="optionsAchievements" hidden></section><section class="options-content" id="optionsSave" hidden></section></dialog>
+  <dialog id="optionsDialog" class="options-dialog"><div class="options-head"><div><small>FIELD MENU</small><h2>オプション</h2></div><button id="optionsClose" class="icon-btn" type="button" aria-label="閉じる">×</button></div><div class="options-tabs"><button class="active" data-option-tab="settings" type="button">設定</button><button data-option-tab="achievements" type="button">実績</button><button data-option-tab="save" type="button">セーブ情報</button></div><section class="options-content" id="optionsSettings"><label><input id="settingSound" type="checkbox" checked> サウンド</label><p>移動: WASD / 矢印キー / スマホは画面スティック</p><p>進行状況、名前、仲間、装備はこのブラウザーに自動保存されます。</p><hr><button id="switchAccount" type="button">旅人選択・セーブ移行</button><button id="resetGame" class="danger-button" type="button">ゲームデータを初期化</button><small class="reset-note">物語・仲間・アイテム・マップを最初からやり直します。</small></section><section class="options-content" id="optionsAchievements" hidden></section><section class="options-content" id="optionsSave" hidden></section></dialog>
   <dialog id="resultDialog" class="result-dialog"><div class="summon-stage"><div class="summon-seal"><i>✦</i><b>✧</b><i>✦</i><strong>召喚</strong></div><p>光の中から仲間が現れる</p></div><div class="result-inner"><p class="eyebrow">NEW COMPANION</p><canvas id="resultIcon" class="result-icon" width="180" height="210" aria-label="召喚されたキャラクター"></canvas><p id="resultRarity" class="rarity">★★★</p><h2 id="resultName">仲間</h2><p id="resultDesc"></p><div id="resultDrops" class="result-drops"></div><button id="resultClose" class="primary" type="button">仲間にする</button></div></dialog>
-  <script src="game.js?v=field-repair-8"></script>
-  <script src="field.js?v=field-repair-8"></script>
-  <script>document.addEventListener('pointerdown',()=>{try{if(screen.orientation&&screen.orientation.type.startsWith('portrait'))screen.orientation.lock('landscape').catch(()=>{})}catch{}},{once:true});</script>
+  <script src="boot.js?v=field-repair-9"></script>
 </body>
 </html>

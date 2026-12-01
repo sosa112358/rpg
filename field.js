@@ -94,6 +94,7 @@
   battleSection.classList.remove('screen','active');battleSection.classList.add('battle-shell');battleSection.append(battleSection.querySelector('.battle-head'),battleStage);quickBattle.append(battleSection);
   storySection.remove(); gachaSection.remove();
   document.querySelector('.home-lower')?.remove();
+  document.querySelector('#chapterCards')?.remove();
   const quickPanes = [...document.querySelectorAll('.quick-pane')];
   const encounterOverlay = document.createElement('div');
   encounterOverlay.className = 'encounter-overlay';
