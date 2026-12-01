@@ -1,1 +1,18 @@
-﻿{"name":"Eldia: Ashen Village","short_name":"Eldia","start_url":"./","display":"standalone","orientation":"landscape","background_color":"#101512","theme_color":"#17191b","icons":[{"src":"assets/eldia-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "星詠みの旅路",
+  "short_name": "星詠み",
+  "start_url": "./?v=field-repair-7",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101512",
+  "theme_color": "#17191b",
+  "icons": [
+    {
+      "src": "assets/eldia-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "ja"
+}
