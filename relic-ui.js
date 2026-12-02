@@ -22,6 +22,8 @@
   const valueText = (key, value) => pctKeys.has(key) ? (Number(value || 0) * 100).toFixed(1) + '%' : Math.round(Number(value || 0));
   function render() {
     const s = window.rpgSave; if (!s) return;
+    const panelScrollTop = panel.scrollTop;
+    const listScrollTop = panel.querySelector('.relic-list')?.scrollTop || 0;
     const slotNames = window.rpgRelicSlots || {}, sets = window.rpgRelicSets || {}, names = window.rpgRelicStatNames || {};
     const equipped = s.equippedRelics?.[owner] || {}, equippedId = equipped[slot] || '';
     const holders = new Map();
@@ -72,6 +74,8 @@
       const material = document.createElement('small'); material.textContent = '記憶の粉: ' + dust + ' 個'; detail.append(material);
     } else detail.textContent = '記憶刻印を選んでください。';
     layout.append(detail); panel.append(layout);
+    panel.scrollTop = panelScrollTop;
+    panel.querySelector('.relic-list').scrollTop = listScrollTop;
     const summary = document.createElement('section'); summary.className = 'relic-set-summary';
     summary.innerHTML = '<h3>セット効果</h3>' + Object.entries(sets).map(([id, set]) => '<p class="' + ((counts[id] || 0) >= 2 ? 'active' : '') + '"><b>' + set.name + ' (' + (counts[id] || 0) + '/5)</b><br>2個: ' + set.twoLabel + '<br>4個: ' + set.fourLabel + '</p>').join(''); panel.append(summary);
   }

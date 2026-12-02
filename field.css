@@ -424,3 +424,19 @@ html,body,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}button,a,
 .village-coin-chip b{color:#fff0bd!important}
 .world-frame canvas{image-rendering:pixelated}
 @media(max-width:720px){.village-service{width:calc(100vw - 12px);max-height:88dvh;border-radius:13px}.village-service>header{padding:10px 12px}.village-service>header button{width:46px;height:46px}.village-service .service-wallet,.village-service .service-feedback{padding:8px 11px;font-size:12px}.village-service .service-options{max-height:61dvh;padding:5px 9px}.village-service .service-options>button{min-height:52px;padding:8px 10px;font-size:14px}.village-service .service-options>button small{font-size:11px}.resources .village-coin-chip{display:none!important}}
+
+/* Touch layouts: keep the relic chooser readable and its own scroll position stable. */
+@media(pointer:coarse){
+  .equipment-screen{padding-bottom:calc(12px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+  .equipment-screen[data-mode="relic"] .relic-panel{max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .equipment-screen[data-mode="relic"] .relic-owner-row,.equipment-screen[data-mode="relic"] .relic-slot-row{position:sticky;z-index:3;background:#171e1b}
+  .equipment-screen[data-mode="relic"] .relic-owner-row{top:-8px}
+  .equipment-screen[data-mode="relic"] .relic-slot-row{top:40px}
+  .relic-layout{grid-template-columns:minmax(0,1fr);gap:9px}
+  .relic-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:32dvh;min-height:110px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .relic-card{min-height:82px;padding:10px;font-size:13px;line-height:1.45}
+  .relic-card small{font-size:12px;line-height:1.45}
+  .relic-detail{font-size:14px;line-height:1.6}
+  .relic-detail button{min-height:48px}
+  .service-options button{min-height:52px;touch-action:manipulation}
+}
