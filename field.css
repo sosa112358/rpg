@@ -440,3 +440,6 @@ html,body,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}button,a,
   .relic-detail button{min-height:48px}
   .service-options button{min-height:52px;touch-action:manipulation}
 }
+
+.daily-bounties{margin-top:18px;padding:12px;border:1px solid #8b784f;background:linear-gradient(140deg,#26342d,#1a211d)}.daily-bounties h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 9px;color:#efd78f;font-size:14px}.daily-bounties h3 small{color:#bdb69d;font-size:10px;font-weight:500}.daily-bounties>div{display:grid;gap:7px}.daily-bounty{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;padding:9px;background:#141a17;border:1px solid #4a5545}.daily-bounty b{color:#eee2c1}.daily-bounty span{color:#c3c0ad;font-size:11px}.daily-bounty .achievement-claim{grid-column:2;grid-row:1/3;min-width:110px}.daily-bounty.complete{border-color:#bda35c;background:#29281d}
+@media(max-width:540px){.daily-bounties{padding:9px}.daily-bounty{grid-template-columns:1fr}.daily-bounty .achievement-claim{grid-column:1;grid-row:auto;justify-self:stretch;min-height:42px}.daily-bounties h3{align-items:flex-start;flex-direction:column;gap:2px}}
