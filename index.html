@@ -7,10 +7,10 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#17191b">
-  <link rel="manifest" href="manifest.webmanifest?v=field-repair-19">
+  <link rel="manifest" href="manifest.webmanifest?v=field-repair-20">
   <title>星詠みの旅路 | Ashen Village</title>
-  <link rel="stylesheet" href="style.css?v=field-repair-19">
-  <link rel="stylesheet" href="field.css?v=field-repair-19">
+  <link rel="stylesheet" href="style.css?v=field-repair-20">
+  <link rel="stylesheet" href="field.css?v=field-repair-20">
 </head>
 <body>
   <div class="boot-flow" id="bootFlow">
@@ -42,7 +42,7 @@
       <section id="gacha" class="screen">
         <div class="section-title page-title"><div><p class="eyebrow">STAR SUMMON</p><h2>星霊召喚</h2><p class="muted">召喚で仲間と出会い、旅の力を集めよう。</p></div><button class="back" data-screen="home" type="button">戻る</button></div>
         <div class="banner"><div class="banner-copy"><p class="eyebrow">PICK UP ・ 開催中</p><h2>星を渡る旅人</h2><p>星空を越えて、まだ見ぬ仲間と出会おう。</p><div class="rates">★★★ 5%　　★★ 20%　　★ 75%</div></div><div class="banner-char">✧<span>✦</span></div></div>
-        <div class="summon-actions"><div><strong>星のかけら <span>✧ <b id="gachaCrystals">0</b></span></strong><small>1回召喚 30個 ／ 10回召喚 300個</small></div><button id="summonOne" class="primary" type="button">1回召喚 <span>✧30</span></button><button id="summonTen" class="secondary" type="button">10回召喚 <span>✧300</span></button></div>
+        <div class="summon-actions"><div><strong>星のかけら <span>✧ <b id="gachaCrystals">0</b></span></strong><small>1回召喚 30個 ／ 10回召喚 300個</small></div><button id="summonOne" class="primary" type="button">1回召喚 <span>✧30</span></button><button id="summonTen" class="secondary" type="button">10回召喚 <span>✧300</span></button></div><div id="gachaPity" class="gacha-pity" aria-live="polite"></div>
         <div id="roster" class="roster"></div>
       </section>
       <section id="battle" class="screen">
@@ -55,6 +55,6 @@
   </div>
   <dialog id="optionsDialog" class="options-dialog"><div class="options-head"><div><small>FIELD MENU</small><h2>オプション</h2></div><button id="optionsClose" class="icon-btn" type="button" aria-label="閉じる">×</button></div><div class="options-tabs"><button class="active" data-option-tab="settings" type="button">設定</button><button data-option-tab="achievements" type="button">実績</button><button data-option-tab="save" type="button">セーブ情報</button></div><section class="options-content" id="optionsSettings"><label><input id="settingSound" type="checkbox" checked> サウンド</label><p>移動: WASD / 矢印キー / スマホは画面スティック</p><p>進行状況、名前、仲間、装備はこのブラウザーに自動保存されます。</p><hr><button id="switchAccount" type="button">旅人選択・セーブ移行</button><button id="resetGame" class="danger-button" type="button">ゲームデータを初期化</button><small class="reset-note">物語・仲間・アイテム・マップを最初からやり直します。</small></section><section class="options-content" id="optionsAchievements" hidden></section><section class="options-content" id="optionsSave" hidden></section></dialog>
   <dialog id="resultDialog" class="result-dialog"><div class="summon-stage"><div class="summon-seal"><i>✦</i><b>✧</b><i>✦</i><strong>召喚</strong></div><p>光の中から仲間が現れる</p></div><div class="result-inner"><p class="eyebrow">NEW COMPANION</p><canvas id="resultIcon" class="result-icon" width="180" height="210" aria-label="召喚されたキャラクター"></canvas><p id="resultRarity" class="rarity">★★★</p><h2 id="resultName">仲間</h2><p id="resultDesc"></p><div id="resultDrops" class="result-drops"></div><button id="resultClose" class="primary" type="button">仲間にする</button></div></dialog>
-  <script src="boot.js?v=field-repair-19"></script>
+  <script src="boot.js?v=field-repair-20"></script>
 </body>
 </html>

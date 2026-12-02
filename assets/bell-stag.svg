@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 150" shape-rendering="crispEdges">
+<defs><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#84998f"/><stop offset="1" stop-color="#293b3b"/></linearGradient><radialGradient id="core"><stop stop-color="#f8e8a4"/><stop offset=".55" stop-color="#90ede0"/><stop offset="1" stop-color="#55bdb5" stop-opacity=".1"/></radialGradient></defs>
+<ellipse cx="64" cy="138" rx="43" ry="6" fill="#071716" opacity=".65"/>
+<!-- branching bell antlers -->
+<g fill="none" stroke="#d6b96f" stroke-width="7" stroke-linecap="square"><path d="M58 54 47 32 31 19M48 35 51 15M38 26 23 29M70 54 81 32 98 18M80 35 77 14M91 26 107 29"/><path d="M48 38 39 31M80 38 89 31" stroke="#fff0ad" stroke-width="3"/></g>
+<g fill="#f5df93"><rect x="19" y="26" width="9" height="8"/><rect x="47" y="11" width="8" height="8"/><rect x="101" y="25" width="9" height="8"/><rect x="73" y="10" width="8" height="8"/></g>
+<!-- armored stag -->
+<path d="M25 75 35 58 54 53 73 56 89 63 103 75 96 91 84 99 79 122 68 122 64 101 56 101 51 126 39 126 39 97 27 91Z" fill="url(#fur)" stroke="#172727" stroke-width="5"/>
+<path d="M77 62 94 55 110 64 116 78 105 91 89 88 81 78Z" fill="#4e6862" stroke="#172727" stroke-width="4"/><path d="m101 64 14 2 7 9-13 4-11-5Z" fill="#d7c08a"/>
+<path d="M39 68 57 59 72 64 70 81 54 88 37 82Z" fill="#243d3b"/><path d="M50 67 63 63 69 69 66 79 54 82Z" fill="url(#core)"/><rect x="57" y="68" width="8" height="7" fill="#dbfff2"/>
+<path d="M34 88 47 91 47 100 35 99M72 89 83 91 81 101 70 99" fill="#ba9d5d"/><path d="M33 122h17v9H31zM66 119h16v9H65z" fill="#d3b56d"/><path d="M26 76 15 69 22 85 31 88" fill="#c0a364"/>
+<rect x="94" y="69" width="6" height="6" fill="#b8fff0"/><rect x="34" y="76" width="5" height="5" fill="#8ce8d7"/>
+</svg>

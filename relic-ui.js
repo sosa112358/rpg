@@ -2,7 +2,6 @@
   const screen = document.querySelector('.equipment-screen');
   const team = document.querySelector('.team-view');
   if (!screen || !team) return;
-  team.querySelector('[data-party-id="gald"]')?.remove();
   team.remove(); team.hidden = true; screen.append(team);
   const header = screen.querySelector('.equipment-header');
   const modes = document.createElement('nav');
@@ -13,7 +12,7 @@
   let owner = 'hero', slot = 'core', selectedId = '';
   const owners = () => {
     const s = window.rpgSave;
-    return [['hero', s.playerName || '主人公', true], ['lilia', 'リリア', s.liliaJoined], ['kai', 'カイ', s.kaiJoined]].filter(([, , on]) => on);
+    return [['hero', s.playerName || '主人公', true], ['lilia', 'リリア', s.liliaJoined], ['kai', 'カイ', s.kaiJoined], ['gald', 'ガルド', s.galdJoined]].filter(([, , on]) => on);
   };
   const button = (label, data, active = false) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = label; Object.assign(b.dataset, data); b.classList.toggle('active', active); return b;
